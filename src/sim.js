@@ -221,9 +221,9 @@ function openAssessment(state, districtId, truth, deadline, type, lead, origin) 
   return assessment;
 }
 
-export function newGame(now = Date.now()) {
+export function newGame(now = Date.now(), seed = 248693) {
   const state = {
-    version: 1, shift: 1, speed: 1, liveSpeed: 1, elapsed: 0, savedAt: now, seed: 248693,
+    version: 1, shift: 1, speed: 1, liveSpeed: 1, elapsed: 0, savedAt: now, seed,
     awayEnabled: true, awayElapsed: 0, archiveBriefs: 0,
     directory: startDirectory(now), standing: startingStanding(), coverage: {}, leads: [], budget: 108, trust: 72, teams: 4,
     assignments: { breakwater: 0, 'north-ward': 2, halcyon: 1, 'crown-hill': 0, twinbridge: 0, easthaven: 1 },
