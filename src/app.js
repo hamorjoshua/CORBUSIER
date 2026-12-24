@@ -857,7 +857,7 @@ app.addEventListener('click', (event) => {
   if (message && announcement) announcement.textContent = message;
 });
 
-let state = beginCampaign(newGame());
+let state = beginCampaign(newGame(Date.now(), crypto.getRandomValues(new Uint32Array(1))[0]));
 try {
   const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
   if (saved?.version === state.version && saved.assignments && Array.isArray(saved.assessments) && Number.isFinite(saved.savedAt)) {
